@@ -1,6 +1,6 @@
 
 import * as THREE from "three";
-
+import { optimizeMesh } from "./optimizer.js";
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x87ceeb);
 scene.fog = new THREE.Fog(0x87ceeb, 35, 150);
@@ -109,6 +109,56 @@ const player = new THREE.Mesh(
 
 player.position.set(2, 1.1, 2);
 scene.add(player);
+
+// AI REBUILD - Geometry Optimization Test
+
+const originalGeometry = new THREE.SphereGeometry(
+  2, 64, 48
+);
+
+const originalMaterial = new THREE.MeshStandardMaterial({
+  color: 0x8b9bb4,
+  roughness: 0.8,
+  wireframe: true
+});
+
+const originalSphere = new THREE.Mesh(
+  originalGeometry,
+  originalMaterial
+);
+
+originalSphere.position.set(-3, 3, 0);
+scene.add(originalSphere);
+
+// Create optimized version
+const result = optimizeMesh(originalSphere, 0.5);
+
+result.mesh.position.set(3, 3, 0);
+scene.add(result.mesh);
+
+// Display optimization statistics
+const stats = document.createElement("div");
+
+stats.style.cssText = `
+  position:fixed;
+  bottom:20px;
+  left:15px;
+  z-index:20;
+  background:#000c;
+  color:white;
+  padding:12px;
+  border-radius:10px;
+  font:13px Arial;
+`;
+
+stats.innerHTML = `
+  <b>AI REBUILD TEST</b><br>
+  Original: ${result.stats.originalVertices}<br>
+  Optimized: ${result.stats.optimizedVertices}<br>
+  Reduced: ${result.stats.savedPercent}%
+`;
+
+document.body.appendChild(stats);
 
 // Camera movement
 let angle = 0;
