@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#87ceeb">
+  <title>GTA VI AI Rebuild</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #87ceeb;
+      touch-action: none;
+      font-family: Arial, sans-serif;
+    }
+    canvas {
+      display: block;
+    }
+    #hud {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      color: white;
+      background: #0009;
+      padding: 12px;
+      border-radius: 10px;
+      z-index: 10;
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <b>GTA VI — AI REBUILD</b>
+    <div>Mobile Prototype</div>
+  </div>
+
+  <script type="module" src="./rc/main.js"></script>
+</body>
+</html>
